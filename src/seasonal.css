@@ -1,0 +1,91 @@
+/* Collection selector, shared with the Rosé studio. */
+.theme-picker{display:inline-flex;align-items:center;position:relative;gap:.5rem;white-space:nowrap;font:inherit}
+.theme-picker select{appearance:none;color:inherit;background:transparent;font:inherit;border:1px solid currentColor;border-radius:2rem;padding:.55rem 1.75rem .55rem .85rem;cursor:pointer}
+.theme-picker select option{background:Canvas;color:CanvasText}
+.theme-picker::after{content:'';position:absolute;right:.75rem;width:.34rem;height:.34rem;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+
+.season{--bg:#f5f0e4;--ink:#193d32;--accent:#a42837;--object:#a82738;--bar:#14382f;--light:#fff6e5;--highlight:#ffe0b2;--rail:rgba(17,34,27,.83);--bar-height:76px}
+.season.midnight{--bg:#161322;--ink:#eee7f3;--accent:#bfa5dc;--object:#328686;--bar:#171427;--light:#fcf5ff;--highlight:#dac5f1;--rail:rgba(17,14,33,.82)}
+.season .brand-header{height:var(--bar-height);padding:0 5%;gap:1rem;color:var(--ink);background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.season.is-journey .brand-header{position:sticky;top:0;margin-bottom:calc(-1 * var(--bar-height));background:color-mix(in srgb,var(--bar) 86%,transparent);color:var(--light);backdrop-filter:blur(12px);border-color:#ffffff23}
+.season .brand-header.menu-open{position:fixed;top:0;background:var(--bg);color:var(--ink);z-index:32}
+.season .studio-menu{z-index:31}
+.season .desktop-nav{font-size:.875rem;gap:clamp(.9rem,2vw,2.1rem)}
+.season .header-tools{font-size:.875rem}
+.season .brand-header .motion-toggle,.season .brand-header .menu-toggle{color:inherit;background:transparent;border-color:color-mix(in srgb,currentColor 48%,transparent)}
+.season .eyebrow{letter-spacing:.13em}
+.season .season-journey{position:relative;height:435vh;height:435svh}
+.season .season-journey.unavailable{height:100svh}
+.season-entry-marker{position:absolute;top:16%;pointer-events:none}
+.season-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--bar)}
+.season-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.season-stage>div{width:100%;height:100%}
+.season-stage canvas{display:block;width:100%;height:100%}
+.season-sticky::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--rail),transparent 21%);z-index:1}
+.season-copy{position:absolute;left:5%;bottom:15%;z-index:2;color:var(--light);max-width:min(89%,38rem)}
+.season-copy::before{content:'';z-index:-1;pointer-events:none;position:absolute;inset:-24% -25% -18% -25%;background:radial-gradient(ellipse at 40% 55%,#131e1de3 0%,#181a229e 40%,transparent 75%)}
+.season-copy .eyebrow,.study-caption .eyebrow{font-size:.72rem}
+.season-copy h1,.season-copy p{text-shadow:0 2px 14px #10171a59}
+.season-copy h1{font:400 clamp(4.7rem,8.2vw,9.4rem)/.84 var(--serif),Georgia,serif;letter-spacing:-.056em;margin:.19em 0 .18em}
+.season-copy h1 em{display:block;font-weight:400;color:var(--highlight)}
+.season-copy p{max-width:33ch;font-size:clamp(.99rem,1.1vw,1.16rem);line-height:1.45;margin:.9rem 0 1.35rem;text-wrap:pretty}
+.journey-enter,.journey-objects,.season .serein-music button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff85;border-radius:2rem;color:var(--light);white-space:nowrap;line-height:1.1;font-family:var(--sans)}
+.journey-enter{padding:.79rem 1.1rem;background:#962c38;font-size:.95rem}
+.midnight .journey-enter{background:#38304c}
+.journey-enter:hover,.journey-objects:hover,.season .serein-music button:hover{border-color:#fff}
+.journey-rail{position:absolute;z-index:3;inset:auto 5% max(1.4rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.65rem;color:var(--light)}
+.journey-location{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:1.25rem;row-gap:.45rem;margin-right:auto}
+.journey-location>span{font:500 .9rem var(--sans)}
+.journey-location small{justify-self:end;font:.68rem var(--mono);font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:.08em}
+.journey-location progress{grid-column:1/-1;width:100%;height:2px;appearance:none;border:0;background:#ffffff45;color:var(--highlight)}
+.journey-location progress::-webkit-progress-bar{background:#ffffff45}
+.journey-location progress::-webkit-progress-value{background:var(--highlight)}
+.journey-location progress::-moz-progress-bar{background:var(--highlight)}
+.season .serein-music{width:auto}
+.journey-objects,.season .serein-music button{padding:.62rem .9rem;background:var(--rail);font-size:.84rem}
+.season-objects{max-width:100rem;margin:auto;padding:clamp(4rem,8vw,8rem) 6%}
+.season-objects.is-listing,.study-detail{padding-top:calc(var(--bar-height) + clamp(2.8rem,5vw,5rem))}
+.season-objects h1,.season-objects h2,.study-detail h1{font:400 clamp(3.2rem,6vw,7.25rem)/.98 var(--serif),Georgia,serif;letter-spacing:-.055em;margin:.2em 0 .55em}
+.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,4.5vw,5rem)}
+.study-grid article,.study-image{min-width:0}
+.study-image{display:block;overflow:hidden}
+.study-image img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.study-image.study-celestial img{object-fit:contain;background:#f3f0eb}
+.study-caption{padding:1.25rem 0 .5rem}
+.study-caption h3{font:400 clamp(2.25rem,3.5vw,4rem)/1.05 var(--serif),serif;letter-spacing:-.04em;margin:.18em 0}
+.study-caption p,.study-detail p{max-width:43ch;line-height:1.55}
+.christmas .study-grid article:nth-child(2){margin-top:7vw}
+.midnight .study-grid article:first-child{display:grid;grid-column:1/-1;grid-template-columns:1.16fr 1fr;gap:6%;align-items:center;border-block:1px solid #ffffff35;padding:1.75rem 0}
+.season-objects>.pill,.study-detail .pill{margin-top:1.6rem}
+.study-detail{display:grid;max-width:100rem;margin:auto;grid-template-columns:1.2fr 1fr;gap:1.7rem 6%;padding-inline:6%;padding-bottom:7vw;align-items:center}
+.study-back{grid-column:1/-1;width:fit-content;border-bottom:1px solid currentColor;padding:.4rem 0}
+.season .collection-illustration,.season .upload-view>img{display:block;width:100%;height:100%;object-fit:cover}
+.season .studio-scene,.season .process-stage{overflow:hidden}
+.season .commission-layout,.season .materials-page{color:var(--ink)}
+.season .request-form input,.season .request-form select,.season .request-form textarea{color:var(--ink);background:var(--bg)}
+.season .brand-footer{background:var(--bg);color:var(--ink)}
+@media(max-width:940px){
+ .season{--bar-height:101px}
+ .brand-serein .brand-header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;height:101px;padding:10px 4% 7px;align-items:center;gap:3px 8px}
+ .brand-serein .brand-header .header-tools{grid-column:2;grid-row:1;justify-self:end}
+ .brand-serein .brand-header .desktop-nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:.6rem;width:min(100%,34rem);justify-self:center;font:500 .875rem var(--sans)}
+ .brand-serein .brand-header .desktop-nav a{padding:5px 0}
+}
+@media(max-width:700px){
+ .theme-picker>span{display:none}
+ .brand-serein .brand-header{gap:6px}.brand-serein .header-tools{gap:5px}.brand-serein .theme-picker select{font-size:14px}
+ .season{--bar-height:101px}
+ .season .brand-header{padding-inline:4%}
+ .season-copy{left:6%;bottom:17%;max-width:88%}
+ .season-copy h1{font-size:clamp(4rem,16vw,6.3rem)}
+ .journey-rail{inset-inline:5%;bottom:max(.9rem,env(safe-area-inset-bottom));gap:.4rem;flex-wrap:wrap}
+ .journey-location{width:100%;gap:.25rem;margin-bottom:.16rem}
+ .journey-objects{margin-left:auto}.season .serein-music button,.journey-objects{padding:.55rem .8rem}
+ .study-grid,.study-detail,.midnight .study-grid article:first-child{display:block}
+ .study-grid article{margin-bottom:2.8rem}.christmas .study-grid article:nth-child(2){margin-top:0}
+ .study-back{display:block;margin-bottom:1.4rem}.study-detail>.study-image{margin-bottom:2rem}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ .season{--bar-height:80px}.season .brand-header{height:80px}.season-copy h1{font-size:3.5rem}.season-copy h1 em{display:inline}
+ .season-copy{bottom:19%}.season-copy p{margin:.45rem 0}.journey-rail{bottom:.6rem}
+}
