@@ -99,6 +99,7 @@
 .collection-caption small i { font-style: normal; }
 .collection-caption > em { font: italic 400 clamp(1.2rem,2vw,1.85rem)/1.18 var(--serif),Georgia,serif; }
 .brand-serein .hero-copy h1:has(.collection-hangul), .season-copy h1.collection-hangul { margin-bottom: .15em; }
-.serein-scroll-journey, .season .season-journey { --travel: clamp(167px,26.67svh,267px); height: calc(100svh + var(--travel)); min-height: 0; }
+/* Two equal scroll distances: animate through the first, hold the final frame through the second. */
+.serein-scroll-journey, .season .season-journey { --travel: clamp(167px,26.67svh,267px); height: calc(100svh + var(--travel) + var(--travel)); min-height: 0; }
 .season-entry-marker { top: calc(var(--travel) * .65); }
-@media(max-width:700px) { .serein-scroll-journey { height: calc(max(100svh,780px) + var(--travel)); } }
+@media(max-width:700px) { .serein-scroll-journey { height: calc(max(100svh,780px) + var(--travel) + var(--travel)); } }

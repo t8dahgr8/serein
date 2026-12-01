@@ -29,7 +29,7 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
     let frame=0, inView=true;
     const measure=()=>{
       frame=0;
-      const depth=Math.max(1,el.offsetHeight-viewport.offsetHeight);
+      const depth=Math.max(1,(el.offsetHeight-viewport.offsetHeight)/2);
       setProgress(Math.min(1,Math.max(0,-el.getBoundingClientRect().top/depth)));
     };
     const scroll=()=>{if(!frame)frame=requestAnimationFrame(measure)};
