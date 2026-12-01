@@ -25,11 +25,12 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
   const frozen=useRef(0);
   useEffect(()=>{
     const el=section.current, viewport=sticky.current;
-    if(!el||!viewport)return;
+    const marker=el?.querySelector<HTMLElement>('.season-entry-marker');
+    if(!el||!viewport||!marker)return;
     let frame=0, inView=true;
     const measure=()=>{
       frame=0;
-      const depth=Math.max(1,(el.offsetHeight-viewport.offsetHeight)/2);
+      const depth=Math.max(1,marker.offsetHeight);
       setProgress(Math.min(1,Math.max(0,-el.getBoundingClientRect().top/depth)));
     };
     const scroll=()=>{if(!frame)frame=requestAnimationFrame(measure)};
