@@ -89,3 +89,5 @@
  .season{--bar-height:80px}.season .brand-header{height:80px}.season-copy h1{font-size:3.5rem}.season-copy h1 em{display:inline}
  .season-copy{bottom:19%}.season-copy p{margin:.45rem 0}.journey-rail{bottom:.6rem}
 }
+
+.collection-hangul, .wordmark [lang="ko"] { font-family: "Noto Serif KR", Batang, AppleMyungjo, serif; font-weight: 400; letter-spacing: -.035em; word-break: keep-all; }

@@ -25,7 +25,7 @@ export default function Requests() {
 
   return (
     <main className="document-page">
-      <nav className="document-nav"><a href="/serein/">← Serein</a><span>SAVED ON THIS DEVICE</span></nav>
+      <nav className="document-nav"><a href="/serein/">← Gyeol</a><span>SAVED ON THIS DEVICE</span></nav>
       <h1>Saved briefs.</h1>
       <p className="lead">Your print briefs and messages are stored in this browser.</p>
       <div className="requests-toolbar">

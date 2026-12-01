@@ -55,7 +55,7 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
       </div>
       <div className="season-copy" inert={copyOpacity<.01} style={{opacity:copyOpacity}}>
         <span className="eyebrow">{collection.name} collection</span>
-        <h1>{collection.headline[0]} <em>{collection.headline[1]}</em></h1>
+        <h1 lang="ko" className="collection-hangul">{season==='christmas'?'겨울 마을':'한밤'}</h1>
         <p>{collection.intro}</p>
         <a className="journey-enter" href={unavailable?"#objects":"#inside"}>{unavailable?"Explore the prints":collection.enter}</a>
       </div>

@@ -5,7 +5,7 @@ import '../src/refinements.css';
 import '../src/seasonal.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Serein — Somewhere between dream & matter', template: '%s · Serein' },
+  title: { default: 'Rosé · 분홍빛 · Gyeol', template: '%s · Gyeol' },
   description: 'Explore Rosé, Christmas, and Midnight, three immersive worlds of sculptural 3D-printed objects.',
   icons: { icon: '/serein/favicon.svg' },
 };
