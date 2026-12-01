@@ -130,3 +130,10 @@
   .mobile-collection-intro { display: grid; justify-items: start; gap: 1rem; padding: 2rem 6%; }
   .mobile-collection-intro p { max-width: 34ch; line-height: 1.55; margin: 0; }
 }
+
+.opening-studio { margin-top: 1rem; max-width: 36ch; font: 400 .9rem/1.55 var(--sans); }
+.opening-studio .text-link { display: inline-block; pointer-events: auto; margin-top: .65rem; }
+@media (max-width:700px) {
+  .opening-studio { max-width: 42ch; font-size: .82rem; line-height: 1.45; }
+  .brand-serein .serein-scroll-journey .hero-world { top: max(28%, 235px); }
+}

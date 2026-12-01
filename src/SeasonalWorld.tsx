@@ -62,7 +62,7 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
           <em>{season==='christmas'?'Where the snow holds the last light.':'When the stars come into focus.'}</em>
         </div>
         <p>{collection.intro}</p>
-        <a className="journey-enter" href={unavailable?"#objects":"#inside"}>{unavailable?"Explore the prints":collection.enter}</a>
+        {season!=='christmas'&&<a className="journey-enter" href={unavailable?"#objects":"#inside"}>{unavailable?"Explore the prints":collection.enter}</a>}
       </div>
       <div className="journey-rail">
         <div className="journey-location"><span>{unavailable?"3D view unavailable":landmark}</span><small>Horizon {Math.round(progress*100)}%</small>
