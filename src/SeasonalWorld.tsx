@@ -45,7 +45,7 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
   },[]);
   useEffect(()=>{if(!paused)frozen.current=progress},[progress,paused]);
   const travelled=paused?frozen.current:progress;
-  const copyOpacity=1-ease(.045,.18,progress);
+  const copyOpacity=1-ease(.12,.58,progress);
   const landmark=paused?'Journey paused':progress<.015?'Scroll to walk':collection.stages[progress<.37?0:progress<.71?1:2];
   return <section ref={section} className={'season-journey'+(unavailable?' unavailable':'')} aria-label={collection.name+' world'}>
     <div className="season-entry-marker" id="inside" aria-hidden="true"/>
@@ -56,6 +56,10 @@ function WorldJourney({season,paused}:{season:Season;paused:boolean}) {
       <div className="season-copy" inert={copyOpacity<.01} style={{opacity:copyOpacity}}>
         <span className="eyebrow">{collection.name} collection</span>
         <h1 lang="ko" className="collection-hangul">{season==='christmas'?'겨울 마을':'한밤'}</h1>
+        <div className="collection-caption">
+          <small><i lang="ko-Latn">{season==='christmas'?'Gyeoul maeul':'Hanbam'}</i> · {season==='christmas'?'Winter village':'Deep night'}</small>
+          <em>{season==='christmas'?'Where the snow holds the last light.':'When the stars come into focus.'}</em>
+        </div>
         <p>{collection.intro}</p>
         <a className="journey-enter" href={unavailable?"#objects":"#inside"}>{unavailable?"Explore the prints":collection.enter}</a>
       </div>
